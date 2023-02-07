@@ -2,13 +2,11 @@ import { BsCoin } from "react-icons/bs"
 import { GiChiliPepper } from "react-icons/gi"
 import { FaSeedling } from "react-icons/fa"
 
-const BCard = ({ name, image, price, vege, spic, ing, changeclick }) => {
+const BCard = ({ name, image, price, vegetarian, spicy, ingredients, changeclick }) => {
   return (
     <div
       className="bcard"
-      onClick={() => {
-        changeclick(-1)
-      }}
+      onClick={changeclick}
     >
       <div className="bcard-header">
         <img src={image} alt="food" className="card-img" />
@@ -21,14 +19,14 @@ const BCard = ({ name, image, price, vege, spic, ing, changeclick }) => {
           <BsCoin />
         </div>
         <div className="card-icon">
-          {vege && <FaSeedling />}
-          {spic && <GiChiliPepper />}
+          {vegetarian && <FaSeedling />}
+          {spicy && <GiChiliPepper />}
         </div>
-        {ing[0] && (
+        {ingredients[0] && (
           <div className="bcard-ing">
             <span className="bcard-ingtext">Ingredients</span>
             <ul className="bcard-bullet">
-              {ing.map((i) => (
+              {ingredients.map((i) => (
                 <li>{i}</li>
               ))}
             </ul>

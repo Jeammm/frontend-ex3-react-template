@@ -2,13 +2,11 @@ import { BsCoin } from "react-icons/bs"
 import { GiChiliPepper } from "react-icons/gi"
 import { FaSeedling } from "react-icons/fa"
 
-const Card = ({ name, image, price, vege, spic, id, changeclick }) => {
+const Card = ({ name, image, price, vegetarian, spicy, ingredient, changeclick }) => {
   return (
     <div
       className="card"
-      onClick={() => {
-        changeclick(id)
-      }}
+      onClick={changeclick}
     >
       <div className="card-header">
         <img src={image} alt="food" className="card-img" />
@@ -21,8 +19,8 @@ const Card = ({ name, image, price, vege, spic, id, changeclick }) => {
           <BsCoin />
         </div>
         <div className="card-icon">
-          {vege && <FaSeedling />}
-          {spic && <GiChiliPepper />}
+          {vegetarian && <FaSeedling />}
+          {spicy && <GiChiliPepper />}
         </div>
       </div>
     </div>
